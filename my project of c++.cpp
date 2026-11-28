@@ -1,4 +1,6 @@
+
 #include <iostream>
+#include <iomanip>
 using namespace std;
 
 int main()
@@ -8,79 +10,99 @@ int main()
     int count = 0;
     double average;
     int choice;
-    bool emergency = false;
+    bool motorOn = false;
 
     do
     {
-        cout << "\n============================\n";
-        cout << "   SMART WATER TANK SYSTEM\n";
-        cout << "============================\n";
-        cout << "1. Start Water Level Reading\n";
-        cout << "2. Show Average Reading\n";
+        cout << "\n================================\n";
+        cout << "     SMART WATER TANK SYSTEM\n";
+        cout << "================================\n";
+        cout << "1. Start / Continue Monitoring\n";
+        cout << "2. Calculate Average Reading\n";
         cout << "3. Exit Program\n";
-        cout << "Enter choice: ";
-
+        cout << "Enter your choice: ";
         cin >> choice;
 
         switch(choice)
         {
             case 1:
 
-                sum = 0;
-                count = 0;
-                emergency = false;
+                if(count == 10)
+                {
+                    cout << "\nAll 10 readings completed!\n";
+                    break;
+                }
 
                 cout << "\nMonitoring Started!\n";
-                cout << "Enter -1 for Emergency Stop\n";
+                cout << "Enter -1 for Emergency Stop.\n";
 
-                for(int i = 1; i <= 10; i++)
+                for(int i = count + 1; i <= 10; i++)
                 {
-                    cout << "\nSensor Reading "
-                         << i << ": ";
-
+                    cout << "\nSensor Reading " << i << ": ";
                     cin >> level;
 
                     if(level == -1)
                     {
-                        emergency = true;
-                        cout << "\nEMERGENCY STOP!\n";
-                        cout << "Motor is OFF\n";
+                        motorOn = false;
+
+                        cout << "\n!!! EMERGENCY STOP !!!\n";
+                        cout << "Motor is OFF.\n";
+                        cout << "Monitoring Paused.\n";
+
                         break;
                     }
 
                     if(level < 0 || level > 100)
                     {
-                        cout << "Invalid Reading!\n";
+                        cout << "Invalid Reading! Enter 0-100.\n";
                         i--;
                         continue;
                     }
 
+                    // Motor Hysteresis Control
                     if(level <= 20)
                     {
-                        cout << "Motor is ON\n";
-                        cout << "Tank is being filled\n";
+                        motorOn = true;
                     }
                     else if(level >= 80)
                     {
-                        cout << "Motor is OFF\n";
+                        motorOn = false;
+                    }
 
-                        if(level == 100)
-                            cout << "Water Tank is FULL!\n";
-                        else
-                            cout << "Maximum level reached\n";
+                    cout << "Water Level: " << level << "%\n";
+
+                    if(motorOn)
+                    {
+                        cout << "Motor Status: ON\n";
+                        cout << "Water tank is being filled.\n";
                     }
                     else
                     {
-                        cout << "Motor is ON\n";
-                        cout << "Tank is being filled\n";
+                        cout << "Motor Status: OFF\n";
+
+                        if(level == 100)
+                        {
+                            cout << "Water Tank is FULL!\n";
+                        }
+                        else if(level >= 80)
+                        {
+                            cout << "Maximum water level reached.\n";
+                        }
+                        else
+                        {
+                            cout << "Motor is waiting for low level.\n";
+                        }
                     }
 
                     sum += level;
                     count++;
                 }
 
-                if(!emergency)
-                    cout << "\n10 Readings Completed!\n";
+                if(count == 10)
+                {
+                    cout << "\nAll 10 Readings Completed!\n";
+                    cout << "Monitoring Finished.\n";
+                }
 
                 break;
 
@@ -90,22 +112,28 @@ int main()
                 {
                     average = (double)sum / count;
 
-                    cout << "\nTotal Readings: "
-                         << count << endl;
+                    cout << "\nWATER TANK REPORT\n";
+                    cout << "Total Readings: " << count << endl;
+
+                    cout << fixed << setprecision(2);
 
                     cout << "Average Water Level: "
                          << average << "%\n";
                 }
                 else
                 {
-                    cout << "\nNo Readings Available!\n";
+                    cout << "\nNo readings available!\n";
                 }
 
                 break;
 
             case 3:
 
-                cout << "\nProgram Terminated!\n";
+                motorOn = false;
+
+                cout << "\nProgram Terminated.\n";
+                cout << "Motor Status: OFF\n";
+
                 break;
 
             default:
