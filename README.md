@@ -1,5 +1,7 @@
 # Smart Water Tank
 
+[Try the interactive water tank demo](https://muhammad-anees-malak.geminilaunch.org/#tank) · [Muhammad Anees Malak’s portfolio](https://muhammad-anees-malak.geminilaunch.org/)
+
 A C++ console simulation of a household water pump. Enter a water level as a percentage to see whether the motor starts, stops or keeps its previous state.
 
 ## Control rules
