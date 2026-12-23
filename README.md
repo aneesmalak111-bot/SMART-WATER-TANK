@@ -4,6 +4,15 @@
 
 A C++ console simulation of a household water pump. Enter a water level as a percentage to see whether the motor starts, stops or keeps its previous state.
 
+**Muhammad Anees Malak** · Computer Systems Engineering, Sukkur IBA University  
+Developed under the supervision of **Sir Irfan Mughul**.
+
+## At 50%, is the pump on or off?
+
+[![Watch the 1:58 Smart Water Tank demonstration](https://i.ytimg.com/vi/y86Tw1jUg38/hqdefault.jpg)](https://youtu.be/y86Tw1jUg38)
+
+[Watch the two-minute demo](https://youtu.be/y86Tw1jUg38) · [Join the discussion on LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7541473960949858304/)
+
 ## Control rules
 
 | Reading | Motor response |
@@ -29,3 +38,8 @@ g++ "my project of c++.cpp" -o tank
 ```
 
 Choose the monitoring option to enter readings. The program accepts up to ten readings, rejects invalid percentages and provides a menu option to calculate the average. It simulates the controller without physical hardware.
+
+
+## More projects and contact
+
+[Engineering portfolio](https://muhammad-anees-malak.geminilaunch.org/) · [Smart Road simulator](https://muhammad-anees-malak.geminilaunch.org/#road) · [LinkedIn](https://www.linkedin.com/in/anees-malak-a7b423312/) · [YouTube](https://www.youtube.com/@aneesmalak8464) · [Share the demo on Facebook](https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyoutu.be%2Fy86Tw1jUg38)
