@@ -1,11 +1,12 @@
 # Smart Water Tank
 
-[Try the interactive water tank demo](https://muhammad-anees-malak.geminilaunch.org/#tank) · [Muhammad Anees Malak’s portfolio](https://muhammad-anees-malak.geminilaunch.org/)
+**Muhammad Anees Malak** · Computer Systems Engineering, Sukkur IBA University
 
-A C++ console simulation of a household water pump. Enter a water level as a percentage to see whether the motor starts, stops or keeps its previous state.
+[![YouTube channel](https://img.shields.io/badge/YouTube-CC1833?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@aneesmalak8464) [![Engineering portfolio](https://img.shields.io/badge/Portfolio-087F73?style=for-the-badge)](https://muhammad-anees-malak.geminilaunch.org/) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/anees-malak-a7b423312/)
 
-**Muhammad Anees Malak** · Computer Systems Engineering, Sukkur IBA University  
-Developed under the supervision of **Sir Irfan Mughul**.
+This C++ simulation decides when to start or stop a household water pump. I built it under the supervision of **Sir Irfan Mughul**.
+
+[Try the simulator](https://muhammad-anees-malak.geminilaunch.org/#tank) · [Watch the demo on YouTube (1:58)](https://youtu.be/y86Tw1jUg38) · [View the C++ source](my%20project%20of%20c%2B%2B.cpp)
 
 ## At 50%, is the pump on or off?
 
